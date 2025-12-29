@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+        .verification-item { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .verification-actions { margin-top: 10px; }
+        button { padding: 8px 15px; margin-right: 10px; cursor: pointer; }
+        .approve { background: #28a745; color: white; border: none; }
+        .reject { background: #dc3545; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Photo Verifications</a>
+        <a href="/users">Users</a>
+        <a href="/hangouts">Hangouts</a>
+    </div>
+
+    <h1>Photo Verifications</h1>
+    
+    <% if (verifications.length === 0) { %>
+        <p>No pending verifications</p>
+    <% } else { %>
+        <% verifications.forEach(verification => { %>
+            <div class="verification-item">
+                <h3>User ID: <%= verification.userId %></h3>
+                <p>Submitted: <%= verification.submittedAt ? new Date(verification.submittedAt.toDate()).toLocaleString() : 'Unknown' %></p>
+                
+                <div style="display: flex; gap: 15px; margin: 15px 0;">
+                    <% if (verification.pose1PhotoUrl) { %>
+                        <div>
+                            <p><strong>Pose 1:</strong></p>
+                            <img src="<%= verification.pose1PhotoUrl %>" alt="Pose 1" style="max-width: 200px; max-height: 200px; border: 1px solid #ddd;">
+                        </div>
+                    <% } %>
+                    
+                    <% if (verification.pose2PhotoUrl) { %>
+                        <div>
+                            <p><strong>Pose 2:</strong></p>
+                            <img src="<%= verification.pose2PhotoUrl %>" alt="Pose 2" style="max-width: 200px; max-height: 200px; border: 1px solid #ddd;">
+                        </div>
+                    <% } %>
+                </div>
+                
+                <div class="verification-actions">
+                    <form method="POST" action="/verify/<%= verification.userId %>" style="display: inline;">
+                        <input type="hidden" name="action" value="approve">
+                        <button type="submit" class="approve">Approve</button>
+                    </form>
+                    
+                    <form method="POST" action="/verify/<%= verification.userId %>" style="display: inline;">
+                        <input type="hidden" name="action" value="reject">
+                        <button type="submit" class="reject">Reject</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    <% } %>
+</body>
+</html>
