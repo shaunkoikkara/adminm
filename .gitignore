@@ -3,3 +3,4 @@ firebase-service-account.json
 *.log
 .env
 .DS_Store
+functions/node_modules/

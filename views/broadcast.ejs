@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Broadcast Message</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Haule</h1>
+            <div class="nav">
+                <a href="/">📸 Photo Verifications</a>
+                <a href="/users">👥 Users</a>
+                <a href="/hangouts">🎊 Hangouts</a>
+                <a href="/reports">⚠️ Reports</a>
+                <a href="/broadcast">📢 Broadcast</a>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="broadcast-container">
+                <h2 style="color: #667eea; margin-bottom: 20px; text-align: center;">📢 Broadcast Message</h2>
+                
+                <div class="info-box">
+                    <strong>ℹ️ Info:</strong> This message will be sent to all users' company chat.
+                </div>
+                
+                <% if (success) { %>
+                    <div class="alert alert-success">
+                        ✓ <%= success %>
+                    </div>
+                <% } %>
+                
+                <% if (error) { %>
+                    <div class="alert alert-error">
+                        ✗ <%= error %>
+                    </div>
+                <% } %>
+                
+                <form method="POST" action="/broadcast">
+                    <div class="form-group">
+                        <label for="message">📝 Message:</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            rows="8" 
+                            placeholder="Type your message here..."
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <button type="submit" class="send-btn" onclick="return confirm('Send this message to all users?')" style="width: 100%;">
+                        🚀 Send to All Users
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

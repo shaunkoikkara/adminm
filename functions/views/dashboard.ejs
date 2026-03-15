@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Haule</h1>
+            <div class="nav">
+                <a href="<%= adminPath %>">📸 Verifications</a>
+                <a href="<%= adminPath %>/users">👥 Users</a>
+                <a href="<%= adminPath %>/hangouts">🎊 Hangouts</a>
+                <a href="<%= adminPath %>/reports">⚠️ Reports</a>
+                <a href="<%= adminPath %>/broadcast">📢 Broadcast</a>
+                <a href="<%= adminPath %>/admins" style="color: #F59E0B;">🔐 Admins</a>
+                <a href="<%= adminPath %>/logout">🚪 Logout (<%= adminUser.username %>)</a>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2 style="color: #667eea; margin-bottom: 20px;">Photo Verifications</h2>
+            
+            <% if (verifications.length === 0) { %>
+                <div class="empty-state">
+                    <h3>✨ All caught up!</h3>
+                    <p>No pending verifications at the moment.</p>
+                </div>
+            <% } else { %>
+                <% verifications.forEach(verification => { %>
+                    <div class="verification-item">
+                        <div class="user-info">
+                            <% if (verification.userProfile && verification.userProfile.profileImageUrl) { %>
+                                <img src="<%= verification.userProfile.profileImageUrl %>" alt="Profile" class="profile-photo">
+                            <% } else { %>
+                                <div class="profile-photo" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; font-weight: bold;">
+                                    <%= verification.userProfile && verification.userProfile.firstName ? verification.userProfile.firstName.charAt(0) : '?' %>
+                                </div>
+                            <% } %>
+                            
+                            <div class="user-details">
+                                <h3><%= verification.userProfile && verification.userProfile.firstName && verification.userProfile.lastName ? 
+                                    verification.userProfile.firstName + ' ' + verification.userProfile.lastName : 
+                                    'User ID: ' + verification.userId %></h3>
+                                <p>📧 <strong>Email:</strong> <%= verification.userProfile && verification.userProfile.email ? verification.userProfile.email : 'N/A' %></p>
+                                <p>📱 <strong>Phone:</strong> <%= verification.userProfile && verification.userProfile.phoneNumber ? verification.userProfile.phoneNumber : 'N/A' %></p>
+                                <p>🕒 <strong>Submitted:</strong> <%= verification.submittedAt ? new Date(verification.submittedAt.toDate()).toLocaleString() : 'Unknown' %></p>
+                            </div>
+                        </div>
+                        
+                        <h4 style="color: #667eea; margin-bottom: 15px;">Verification Photos:</h4>
+                        <div class="verification-photos">
+                            <% if (verification.pose1PhotoUrl) { %>
+                                <div>
+                                    <p style="font-weight: 600; margin-bottom: 10px; color: #666;">Pose 1</p>
+                                    <img src="<%= verification.pose1PhotoUrl %>" alt="Pose 1">
+                                </div>
+                            <% } %>
+                            
+                            <% if (verification.pose2PhotoUrl) { %>
+                                <div>
+                                    <p style="font-weight: 600; margin-bottom: 10px; color: #666;">Pose 2</p>
+                                    <img src="<%= verification.pose2PhotoUrl %>" alt="Pose 2">
+                                </div>
+                            <% } %>
+                        </div>
+                        
+                        <div class="verification-actions">
+                            <form method="POST" action="<%= adminPath %>/verify/<%= verification.userId %>" style="display: inline;">
+                                <input type="hidden" name="action" value="approve">
+                                <button type="submit" class="approve">✓ Approve</button>
+                            </form>
+                            
+                            <form method="POST" action="<%= adminPath %>/verify/<%= verification.userId %>" style="display: inline;">
+                                <input type="hidden" name="action" value="reject">
+                                <button type="submit" class="reject">✗ Reject</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
