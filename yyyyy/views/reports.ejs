@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Haule</h1>
+            <div class="nav">
+                <a href="/">📸 Photo Verifications</a>
+                <a href="/users">👥 Users</a>
+                <a href="/hangouts">🎊 Hangouts</a>
+                <a href="/reports">⚠️ Reports</a>
+                <a href="/broadcast">📢 Broadcast</a>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2 style="color: #667eea; margin-bottom: 20px;">User Reports</h2>
+            
+            <% if (reports.length === 0) { %>
+                <div class="empty-state">
+                    <h3>✨ All clear!</h3>
+                    <p>No reports to review at the moment.</p>
+                </div>
+            <% } else { %>
+                <% reports.forEach(report => { %>
+                    <div class="report-item">
+                        <div class="report-header">
+                            <h3 style="color: #667eea;">Report #<%= report.id.substring(0, 8) %></h3>
+                            <span class="status-<%= report.status || 'pending' %>">
+                                <%= (report.status || 'pending').toUpperCase() %>
+                            </span>
+                        </div>
+                        
+                        <p style="margin: 10px 0;"><strong>📝 Reason:</strong> <%= report.reason || 'No reason provided' %></p>
+                        <% if (report.description) { %>
+                            <p style="margin: 10px 0;"><strong>Description:</strong> <%= report.description %></p>
+                        <% } %>
+                        <p style="margin: 10px 0; color: #666;"><strong>🕒 Reported:</strong> <%= report.createdAt ? new Date(report.createdAt.toDate()).toLocaleString() : 'Unknown' %></p>
+                        
+                        <div class="report-users">
+                            <div style="flex: 1;">
+                                <h4 style="color: #667eea; margin-bottom: 10px;">Reporter</h4>
+                                <% if (report.reporter) { %>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <% if (report.reporter.profileImageUrl) { %>
+                                            <img src="<%= report.reporter.profileImageUrl %>" alt="Reporter" class="user-photo">
+                                        <% } %>
+                                        <div>
+                                            <p style="font-weight: 600; margin: 5px 0;"><%= report.reporter.firstName %> <%= report.reporter.lastName %></p>
+                                            <p style="color: #666; margin: 5px 0; font-size: 14px;"><%= report.reporter.email %></p>
+                                        </div>
+                                    </div>
+                                <% } else { %>
+                                    <p>Reporter not found</p>
+                                <% } %>
+                            </div>
+                            
+                            <div style="flex: 1;">
+                                <h4 style="color: #667eea; margin-bottom: 10px;">Reported User</h4>
+                                <% if (report.reportedUser) { %>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <% if (report.reportedUser.profileImageUrl) { %>
+                                            <img src="<%= report.reportedUser.profileImageUrl %>" alt="Reported User" class="user-photo">
+                                        <% } %>
+                                        <div>
+                                            <p style="font-weight: 600; margin: 5px 0;"><%= report.reportedUser.firstName %> <%= report.reportedUser.lastName %></p>
+                                            <p style="color: #666; margin: 5px 0; font-size: 14px;"><%= report.reportedUser.email %></p>
+                                            <% if (report.reportedUser.status === 'banned') { %>
+                                                <p style="color: #e74c3c; font-weight: bold; margin: 5px 0;">🚫 BANNED</p>
+                                            <% } %>
+                                            <% if (report.reportedUser.warningCount) { %>
+                                                <p style="color: #f39c12; margin: 5px 0;">⚠️ Warnings: <%= report.reportedUser.warningCount %></p>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                <% } else { %>
+                                    <p>Reported user not found</p>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <% if (!report.status || report.status === 'pending') { %>
+                            <div class="report-actions">
+                                <form method="POST" action="/reports/<%= report.id %>/action" style="display: inline;">
+                                    <input type="hidden" name="action" value="dismiss">
+                                    <button type="submit" class="dismiss-btn">✓ Dismiss</button>
+                                </form>
+                                
+                                <form method="POST" action="/reports/<%= report.id %>/action" style="display: inline;">
+                                    <input type="hidden" name="action" value="warn">
+                                    <button type="submit" class="warn-btn">⚠️ Warn User</button>
+                                </form>
+                                
+                                <form method="POST" action="/reports/<%= report.id %>/action" style="display: inline;" 
+                                      onsubmit="return confirm('Are you sure you want to ban this user?')">
+                                    <input type="hidden" name="action" value="ban">
+                                    <button type="submit" class="ban-btn">🚫 Ban User</button>
+                                </form>
+                            </div>
+                        <% } else { %>
+                            <p style="margin-top: 15px; color: #666;"><strong>✓ Reviewed:</strong> <%= report.reviewedAt ? new Date(report.reviewedAt.toDate()).toLocaleString() : 'Unknown' %></p>
+                        <% } %>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Users - Haule</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Haule</h1>
+            <div class="nav">
+                <a href="<%= adminPath %>">📸 Verifications</a>
+                <a href="<%= adminPath %>/users">👥 Users</a>
+                <a href="<%= adminPath %>/hangouts">🎊 Hangouts</a>
+                <a href="<%= adminPath %>/reports">⚠️ Reports</a>
+                <a href="<%= adminPath %>/broadcast">📢 Broadcast</a>
+                <a href="<%= adminPath %>/admins" style="color: #F59E0B;">🔐 Admins</a>
+                <a href="<%= adminPath %>/logout">🚪 Logout (<%= adminUser.username %>)</a>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2 style="color: #667eea; margin-bottom: 20px;">Admin Users</h2>
+
+            <% if (success && success.length > 0) { %>
+                <div style="background: #D1FAE5; color: #065F46; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px;"><%= success %></div>
+            <% } %>
+            <% if (error && error.length > 0) { %>
+                <div style="background: #FEE2E2; color: #DC2626; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px;"><%= error %></div>
+            <% } %>
+
+            <h3 style="margin-bottom: 15px;">Create New Admin</h3>
+            <form method="POST" action="<%= adminPath %>/admins/create" style="display: flex; gap: 15px; margin-bottom: 40px; flex-wrap: wrap;">
+                <input type="text" name="username" placeholder="Username" required style="padding: 10px 15px; border: 2px solid #E5E7EB; border-radius: 10px; font-size: 14px; flex: 1; min-width: 150px;">
+                <input type="password" name="password" placeholder="Password" required style="padding: 10px 15px; border: 2px solid #E5E7EB; border-radius: 10px; font-size: 14px; flex: 1; min-width: 150px;">
+                <button type="submit" class="approve">+ Create Admin</button>
+            </form>
+
+            <h3 style="margin-bottom: 15px;">Existing Admins</h3>
+            <% if (admins.length === 0) { %>
+                <div class="empty-state"><p>No admin users found.</p></div>
+            <% } else { %>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #F3F4F6;">
+                            <th style="padding: 12px; text-align: left; border-radius: 8px 0 0 8px;">Username</th>
+                            <th style="padding: 12px; text-align: left;">Created At</th>
+                            <th style="padding: 12px; text-align: left; border-radius: 0 8px 8px 0;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% admins.forEach(a => { %>
+                        <tr style="border-bottom: 1px solid #F3F4F6;">
+                            <td style="padding: 12px; font-weight: 600;"><%= a.username %></td>
+                            <td style="padding: 12px; color: #6B7280;"><%= a.createdAt ? new Date(a.createdAt.toDate()).toLocaleString() : 'N/A' %></td>
+                            <td style="padding: 12px;">
+                                <% if (a.username !== adminUser.username) { %>
+                                <form method="POST" action="<%= adminPath %>/admins/<%= a.id %>/delete" style="display:inline;" onsubmit="return confirm('Delete this admin?')">
+                                    <button type="submit" class="reject">Delete</button>
+                                </form>
+                                <% } else { %>
+                                    <span style="color: #6B7280; font-size: 13px;">Current user</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

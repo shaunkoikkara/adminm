@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hangout Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Haule</h1>
+            <div class="nav">
+                <a href="/">📸 Photo Verifications</a>
+                <a href="/users">👥 Users</a>
+                <a href="/hangouts">🎊 Hangouts</a>
+                <a href="/reports">⚠️ Reports</a>
+                <a href="/broadcast">📢 Broadcast</a>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2 style="color: #667eea; margin-bottom: 20px;">Hangout Management</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Creator</th>
+                        <th>Interested</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% hangouts.forEach(hangout => { %>
+                        <tr>
+                            <td><%= hangout.id.substring(0, 8) %>...</td>
+                            <td><%= hangout.title || 'N/A' %></td>
+                            <td><%= hangout.creatorId ? hangout.creatorId.substring(0, 8) + '...' : 'N/A' %></td>
+                            <td><%= hangout.interestedUsers ? hangout.interestedUsers.length : 0 %> users</td>
+                            <td><%= hangout.createdAt ? new Date(hangout.createdAt.toDate()).toLocaleDateString() : 'N/A' %></td>
+                            <td>
+                                <form method="POST" action="/hangouts/<%= hangout.id %>/delete" style="display: inline;" 
+                                      onsubmit="return confirm('Are you sure you want to delete this hangout?')">
+                                    <button type="submit" class="delete-btn">🗑️ Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
